@@ -1,0 +1,204 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: lightblue;
+  color: black;
+}
+
+h2 {
+  text-align: center;
+  color: black;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  border: 1px solid white ;
+  box-sizing: border-box;
+}
+
+.tags {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.tag-btn {
+  background: black;
+  color:white;
+  border: 1px solid black;
+  padding: 6px 12px;
+  margin: 5px 5px 5px 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tag-btn:hover {
+  background: white ;
+  color: black;
+}
+
+/* Grid Layout for Posts */
+#postsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.post {
+  background: white;
+  padding: 15px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px black;
+  border: 1px solid black;
+  display: flex;
+  flex-direction: column;
+}
+
+.post h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: black;
+  text-align: left;
+}
+
+.post p {
+  margin-top: 0;
+  margin-bottom: 15px;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+/* Post Hashtags */
+.post-tags {
+  margin-bottom: 15px;
+}
+
+.hashtag {
+  display: inline-block;
+  background: #e9ecef;
+  color: blue;
+  padding: 4px 8px;
+  margin: 2px 4px 2px 0;
+  border-radius: 12px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid black;
+}
+
+.hashtag:hover {
+  background: lightblue;
+  color: white;
+}
+
+/* Post Stats (Like, Dislike, Views) */
+.post-stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  border-top: 1px solid white ;
+  border-bottom: 1px solid white ;
+  margin-bottom: 15px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 4px;
+
+}
+
+.stat:hover {
+  background: white ;
+}
+
+.like-btn, .dislike-btn, .views {
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.like-btn:hover {
+  transform: scale(1.2);
+}
+
+.dislike-btn:hover {
+  transform: scale(1.2);
+}
+
+.count {
+  font-weight: bold;
+  color: black;
+}
+
+.comments {
+  margin-top: 10px;
+  padding-left: 15px;
+  border-left: 3px solid lightskyblue;
+  font-size: 14px;
+  color: lightgrey;
+  background: white;
+  border-radius: 0 4px 4px 0;
+  padding: 10px;
+}
+
+.comments p {
+  margin: 5px 0;
+}
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  color: lightgray;
+  font-size: 14px;
+}
+
+/* Loading states */
+.loading {
+  text-align: center;
+  color: black;
+  font-style: italic;
+}
+
+/* Responsive Grid */
+@media (max-width: 768px) {
+  #postsContainer {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .post {
+    padding: 12px;
+  }
+  
+  .post h2 {
+    font-size: 16px;
+  }
+  
+  .post-stats {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .stat {
+    justify-content: center;
+  }
+}
